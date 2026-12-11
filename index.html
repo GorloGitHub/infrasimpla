@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Infra Simplă</title>
-<meta name="claude:search" content="Site de prezentare one-page pentru un serviciu IT pentru firme: ofertă, servicii, studii de caz și formular de contact. Design sobru și plat, alb și albastru, cu ferestre în stil Windows XP discret la studiile de caz.">
-<meta name="description" content="Infra Simplă — Infrastructură IT pentru firme. Backup, fișiere la comun, acces securizat de acasă, mentenanță lunară și automatizări.">
+<meta name="claude:search" content="Site de prezentare one-page pentru un serviciu IT pentru firme: ofertă, servicii, fluxuri automate cu AI, studii de caz și formular de contact. Design sobru și plat, alb și albastru, cu ferestre în stil Windows XP discret la studiile de caz.">
+<meta name="description" content="Infra Simplă — Infrastructură IT pentru firme. Backup, fișiere la comun, acces securizat de acasă, mentenanță lunară și automatizări cu AI.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&display=swap" rel="stylesheet">
@@ -97,6 +97,23 @@ nav a:hover{color:var(--blue)}
 @media(max-width:700px){.call .body{grid-template-columns:minmax(0,1fr)}.call .btn{justify-self:start}}
 .note{font-size:14.5px;color:var(--mute);margin-top:18px}
 
+/* AI band */
+.ai{background:#0b3a8f;color:#fff}
+.ai h2{color:#fff}
+.ai .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:48px;align-items:center}
+.ai .lead{color:#d6e2fb}
+.ai ul{margin:20px 0 26px;padding:0;list-style:none;display:grid;gap:10px}
+.ai li{border:1px solid rgba(255,255,255,.3);border-radius:6px;padding:12px 16px}
+.ai .btn{background:#fff;color:#0b3a8f;border-color:#fff}
+.ai .btn:hover{background:#e4ecfb}
+.ai .win{color:var(--ink)}
+.flow .st{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:6px;background:light-dark(#fbfcfe,#1e2739)}
+.flow .st b{display:block;font-size:15.5px}
+.flow .st small{color:var(--mute);font-size:13.5px}
+.flow .ar{display:block;width:0;height:0;margin:6px auto;border-left:6px solid transparent;border-right:6px solid transparent;border-top:8px solid #1f5bd1}
+.chip-ai{font-size:12.5px;font-weight:700;color:#fff;background:#1f5bd1;border-radius:3px;padding:3px 9px}
+@media(max-width:860px){.ai .wrap{grid-template-columns:minmax(0,1fr)}}
+
 /* cases */
 .cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:32px}
 @media(max-width:860px){.cases{grid-template-columns:minmax(0,1fr)}}
@@ -138,6 +155,7 @@ footer a{color:#c9d2e3}
     </a>
     <nav aria-label="Secțiuni">
       <a href="#servicii">Servicii</a>
+      <a href="#ai">Automatizări cu AI</a>
       <a href="#cum">Cum lucrăm</a>
       <a href="#studii">Studii de caz</a>
     </nav>
@@ -154,7 +172,7 @@ footer a{color:#c9d2e3}
       <ul class="tick">
         <li>Pachet de pornire la preț fix, stabilit dinainte</li>
         <li>Abonament lunar: monitorizare, update-uri, suport</li>
-        <li>Automatizăm ce faceți azi de mână, în Excel sau pe hârtie</li>
+        <li>Fluxuri automate cu AI pentru ce faceți azi de mână</li>
       </ul>
       <div class="ctas">
         <a class="btn" href="#contact">Programează un apel gratuit</a>
@@ -174,6 +192,25 @@ footer a{color:#c9d2e3}
     <h2>Ce rezolvăm</h2>
     <p class="lead">Lucrurile de care o firmă are nevoie ca să lucreze liniștită. Nimic în plus.</p>
     <div class="grid4" id="svc"></div>
+  </div>
+</section>
+
+<section id="ai" class="ai">
+  <div class="wrap">
+    <div>
+      <h2>Fluxuri automate cu AI</h2>
+      <p class="lead">Orice treabă care se repetă (oferte, fișe, contracte, facturi, rapoarte) poate deveni un flux care merge singur. AI-ul pregătește munca, iar dumneavoastră doar verificați.</p>
+      <ul>
+        <li>Mai puțin timp pe hârtii și pe scris aceleași date de mai multe ori</li>
+        <li>Un om verifică înainte să plece ceva la client</li>
+        <li>Preț fix, stabilit înainte să începem</li>
+      </ul>
+      <a class="btn" href="#contact">Spuneți-ne ce vreți să meargă singur</a>
+    </div>
+    <div class="win">
+      <div class="bar"><span>Exemplu de flux — ofertarea</span><i></i><i></i></div>
+      <div class="body flow" id="flow"></div>
+    </div>
   </div>
 </section>
 
@@ -272,14 +309,22 @@ const svc=[
  ['backup','Backup care chiar merge','Copii automate ale datelor, la birou și în afara lui. Le verificăm lunar, ca să știm sigur că se pot recupera.'],
  ['server','Fișiere la comun','Un singur loc pentru documentele firmei, pe server sau în cloud, cu drepturi clare: fiecare vede ce trebuie.'],
  ['lock','Acces sigur de acasă','Lucrați de acasă sau de pe teren ca și cum ați fi la birou, printr-o conexiune criptată.'],
- ['gear','Automatizări','Ce faceți azi de mână în Excel sau pe hârtie devine automat: fișe, rapoarte, facturi prin SmartBill.']
+ ['gear','Automatizări cu AI','Ce faceți azi de mână în Excel sau pe hârtie devine un flux automat, cu AI acolo unde ajută: oferte, fișe, rapoarte, facturi prin SmartBill.']
 ];
 document.getElementById('svc').innerHTML=svc.map(([i,t,d])=>`<div class="svc">${ic[i]}<h3>${t}</h3><p>${d}</p></div>`).join('');
+
+const flow=[
+ ['Cererea clientului','Vine pe email sau dintr-un formular'],
+ ['AI pregătește oferta','Preia datele și scrie prima variantă',1],
+ ['Verificați dumneavoastră','Un om se uită peste ea înainte de trimitere'],
+ ['Oferta pleacă la client','Se trimite fără să o mai scrieți de la zero']
+];
+document.getElementById('flow').innerHTML=flow.map(([t,d,a])=>`<div class="st"><div><b>${t}</b><small>${d}</small></div>${a?'<span class="chip-ai">AI</span>':''}</div>`).join('<span class="ar" aria-hidden="true"></span>');
 
 const steps=[
  ['Pasul 1 · preț fix','Pachetul de pornire',['Audit scurt: ce aveți și ce lipsește','Backup automat','Server de fișiere sau cloud','Acces securizat de acasă','Documentație: totul scris, pe înțeles']],
  ['Pasul 2 · lunar','Abonamentul de liniște',['Monitorizare: aflăm noi primii dacă ceva nu merge','Update-uri făcute la timp','Backup verificat lunar','Ore de suport incluse']],
- ['Pasul 3 · la cerere, preț fix','Automatizări',['Excel sau hârtie, transformate în automat','Fișe și documente generate automat','Integrare cu SmartBill','Ofertare automată']]
+ ['Pasul 3 · la cerere, preț fix','Automatizări cu AI',['Excel sau hârtie, transformate în flux automat','Oferte, fișe și documente pregătite cu AI','Integrare cu SmartBill','Dumneavoastră doar verificați']]
 ];
 document.getElementById('steps').innerHTML=steps.map(([k,t,l])=>`<div class="step"><span class="k">${k}</span><h3>${t}</h3><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
 
@@ -289,11 +334,11 @@ const cases=[
    ['Ce am făcut','Server de fișiere cu copii automate (snapshots) și backup în afara biroului, acces securizat de acasă, evidență a contractelor, fișe generate automat și facturare prin SmartBill.'],
    ['Rezultatul','Totul într-un singur loc, cu backup verificat, iar munca repetitivă se face singură.']],
   ['Server de fișiere','Backup offsite','VPN','Fișe automate','SmartBill']],
- ['WinArhi','Ofertare automată cu AI',[
+ ['Ofertare automată cu AI','Flux automat, de la cererea clientului la ofertă',[
    ['Problema','Ofertele se scriau de la zero, una câte una, și luau timp.'],
    ['Ce am făcut','Un sistem care pregătește automat oferta pornind de la cererea clientului, cu ajutorul inteligenței artificiale.'],
    ['Rezultatul','Oferta pleacă mai repede, iar omul doar o verifică și o trimite.']],
-  ['Automatizare','AI','Ofertare']]
+  ['Flux automat','AI','Ofertare']]
 ];
 document.getElementById('cases').innerHTML=cases.map(([t,s,d,c])=>`<article class="win case"><div class="bar"><span>Studiu de caz — ${t}</span><i></i><i></i></div><div class="body"><h3>${t}</h3><div class="tag">${s}</div><dl>${d.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl><div class="chips">${c.map(x=>`<span>${x}</span>`).join('')}</div></div></article>`).join('');
 
