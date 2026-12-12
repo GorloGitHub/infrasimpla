@@ -114,7 +114,7 @@ nav a:hover{color:var(--blue)}
 .chip-ai{font-size:12.5px;font-weight:700;color:#fff;background:#1f5bd1;border-radius:3px;padding:3px 9px}
 @media(max-width:860px){.ai .wrap{grid-template-columns:minmax(0,1fr)}}
 
-/* case studies: stack of windows, arrows outside */
+/* case studies V2: one window, the others minimized to a taskbar */
 .gallery{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;grid-template-areas:"p w n";gap:16px;align-items:center;margin-top:32px}
 .arrow{width:44px;height:44px;display:grid;place-items:center;padding:0;color:#fff;background:#1f5bd1;border:1px solid #1a4fb8;border-radius:6px;cursor:pointer}
 .arrow:hover{background:#1a4fb8}
@@ -123,15 +123,11 @@ nav a:hover{color:var(--blue)}
 #prev{grid-area:p}
 #next{grid-area:n}
 .pager{grid-area:c;display:none;text-align:center;font-size:14.5px;color:var(--mute)}
-.deck{grid-area:w;--dx:24px;--dy:24px;--n:3;display:grid;isolation:isolate;touch-action:pan-y;padding:calc((var(--n) - 1)*var(--dy)) calc((var(--n) - 1)*var(--dx)) 0 0}
-.deck>.win{--pos:0;grid-area:1/1;z-index:calc(var(--n) - var(--pos));transform:translate(calc(var(--pos)*var(--dx)),calc(var(--pos)*var(--dy)*-1));transition:transform .5s cubic-bezier(.22,.8,.26,1),z-index 0s linear .2s}
-.deck>.win:not(.front){border-color:#4d6bb0}
-.deck .bar{transition:background-color .3s}
-.deck>.win:not(.front) .bar{background:#5b7cc7}
-.deck>.win:not(.front) .bar:hover{background:#4a6dc0}
-.tt{flex:1;min-width:0;height:100%;padding:0;background:none;border:0;color:inherit;font:inherit;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:default}
-.deck>.win:not(.front) .tt{cursor:pointer}
-.tt:focus-visible{outline:2px solid #f0a33a;outline-offset:-3px}
+.stagebox{grid-area:w}
+.deck{display:grid;isolation:isolate;touch-action:pan-y}
+.deck>.win{grid-area:1/1;visibility:hidden}
+.deck>.win.on{visibility:visible;z-index:1}
+.deck>.win.leaving{visibility:visible;z-index:2}
 .deck .body{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,2.2fr);gap:28px;padding:24px;align-content:start}
 .deck h3{margin-bottom:4px}
 .deck .tag{font-size:14px;color:var(--mute)}
@@ -139,10 +135,16 @@ nav a:hover{color:var(--blue)}
 .deck dl>div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px}
 .deck dt{font-weight:600;font-size:14.5px;color:var(--deep)}
 .deck dd{margin:0;font-size:15.5px}
-@media(prefers-reduced-motion:reduce){.deck>.win,.deck .bar{transition:none}}
+.taskbar{display:flex;gap:4px;margin-top:10px;padding:5px;background:#245edb;border:1px solid #1a4fb8;border-radius:4px}
+.taskbar button{flex:0 1 210px;display:flex;align-items:center;gap:8px;min-height:40px;padding:0 12px;font-family:inherit;font-size:14.5px;font-weight:600;line-height:1;color:#fff;text-align:left;background:#3b7bf0;border:1px solid #1a4fb8;border-radius:4px;cursor:pointer}
+.taskbar button:hover{background:#4d89f5}
+.taskbar button[aria-selected=true]{background:#1a4fb8;box-shadow:inset 0 2px 4px rgba(0,0,0,.3)}
+.taskbar button:focus-visible{outline:3px solid #f0a33a;outline-offset:2px}
+.ico{flex:none;width:14px;height:12px;border:1px solid #fff;border-top-width:3px;border-radius:1px}
+.lbl{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media(max-width:1000px){.deck .body{grid-template-columns:minmax(0,1fr);gap:18px}}
 @media(max-width:760px){.deck dl>div{grid-template-columns:minmax(0,1fr);gap:2px}}
-@media(max-width:700px){.gallery{grid-template-areas:"w w w" "p c n";gap:12px}.pager{display:block}.deck{--dx:10px;--dy:22px}.deck .body{padding:18px 16px}}
+@media(max-width:700px){.gallery{grid-template-areas:"w w w" "p c n";gap:12px}.pager{display:block}.deck .body{padding:18px 16px}.taskbar button{flex:1 1 0;min-height:44px;padding:0 8px;font-size:13.5px}.ico{display:none}}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
 .chips span{font-size:13px;border:1px solid var(--line);border-radius:4px;padding:3px 8px;background:light-dark(#f4f6fb,#212b3e)}
 
@@ -261,7 +263,10 @@ footer a{color:#c9d2e3}
     <p class="lead">Trei proiecte reale, care funcționează în fiecare zi.</p>
     <div class="gallery" role="region" aria-label="Studii de caz">
       <button type="button" class="arrow" id="prev" aria-label="Studiul anterior"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-      <div class="deck" id="deck"></div>
+      <div class="stagebox">
+        <div class="deck" id="deck"></div>
+        <div class="taskbar" role="tablist" aria-label="Studii de caz" id="taskbar"></div>
+      </div>
       <button type="button" class="arrow" id="next" aria-label="Studiul următor"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <div class="pager" id="pager" aria-live="polite"></div>
     </div>
@@ -371,32 +376,47 @@ const cases=[
    ['Rezultatul','Magazinul e online la acool.ro, iar comenzile intră direct pe emailul de firmă.']],
   ['Site web','Domeniu','Email de firmă','Comenzi pe email']]
 ];
-const deck=document.getElementById('deck'),pager=document.getElementById('pager');
-deck.style.setProperty('--n',cases.length);
-deck.innerHTML=cases.map(([t,s,d,c],i)=>`<article class="win" role="group" aria-label="${t}" style="--pos:${i}"><div class="bar"><button type="button" class="tt">Studiu de caz — ${t}</button><i></i><i></i></div><div class="body"><div><h3>${t}</h3><div class="tag">${s}</div><div class="chips">${c.map(x=>`<span>${x}</span>`).join('')}</div></div><dl>${d.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl></div></article>`).join('');
-const wins=[...deck.children];
+const names=['Consultanță','Ofertare cu AI','Magazin online'];
+const deck=document.getElementById('deck'),bar=document.getElementById('taskbar'),pager=document.getElementById('pager'),gal=deck.closest('.gallery'),calm=matchMedia('(prefers-reduced-motion: reduce)');
+deck.innerHTML=cases.map(([t,s,d,c],i)=>`<article class="win${i==0?' on':''}" role="tabpanel" id="w${i}" aria-labelledby="tb${i}"${i?' inert':''}><div class="bar"><span>Studiu de caz — ${t}</span><i></i><i></i></div><div class="body"><div><h3>${t}</h3><div class="tag">${s}</div><div class="chips">${c.map(x=>`<span>${x}</span>`).join('')}</div></div><dl>${d.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl></div></article>`).join('');
+bar.innerHTML=cases.map((c,i)=>`<button type="button" role="tab" id="tb${i}" aria-controls="w${i}" aria-selected="${i==0}" tabindex="${i==0?0:-1}"><span class="ico"></span><span class="lbl">${names[i]}</span></button>`).join('');
+const wins=[...deck.children],tbs=[...bar.children];
 let cur=0;
-const place=()=>{
-  wins.forEach((w,i)=>{
-    const pos=(i-cur+wins.length)%wins.length,tt=w.querySelector('.tt');
-    w.style.setProperty('--pos',pos);
-    w.classList.toggle('front',pos==0);
-    w.querySelector('.body').inert=pos!=0;
-    tt.tabIndex=pos==0?-1:0;
-    if(pos==0)tt.removeAttribute('aria-label');else tt.setAttribute('aria-label','Deschide studiul: '+cases[i][0]);
-  });
-  pager.textContent=(cur+1)+' din '+cases.length;
+pager.textContent='1 din '+wins.length;
+const fly=(w,b,out)=>{
+  const a=w.getBoundingClientRect(),r=b.getBoundingClientRect();
+  const t=`translate(${r.left+r.width/2-a.left-a.width/2}px,${r.top+r.height/2-a.top-a.height/2}px) scale(${r.width/a.width},${r.height/a.height})`;
+  return out
+    ?w.animate([{transform:'none',opacity:1},{opacity:0,offset:.7},{transform:t,opacity:0}],{duration:280,easing:'cubic-bezier(.5,0,.9,.5)',fill:'forwards'})
+    :w.animate([{transform:t,opacity:0},{opacity:1,offset:.45},{transform:'none',opacity:1}],{duration:380,delay:130,easing:'cubic-bezier(.1,.6,.2,1)',fill:'backwards'});
 };
-const choose=i=>{cur=(i+wins.length)%wins.length;place()};
-wins.forEach((w,i)=>w.querySelector('.tt').addEventListener('click',()=>choose(i)));
+const choose=i=>{
+  i=(i+wins.length)%wins.length;
+  if(i==cur)return;
+  const old=cur;cur=i;
+  wins.forEach(w=>{w.getAnimations().forEach(a=>a.cancel());w.classList.remove('leaving')});
+  wins.forEach((w,j)=>{w.classList.toggle('on',j==i);w.inert=j!=i});
+  tbs.forEach((b,j)=>{b.setAttribute('aria-selected',String(j==i));b.tabIndex=j==i?0:-1});
+  pager.textContent=(i+1)+' din '+wins.length;
+  if(calm.matches)return;
+  const wo=wins[old];
+  wo.classList.add('leaving');
+  const ao=fly(wo,tbs[old],true);
+  ao.finished.then(()=>{wo.classList.remove('leaving');ao.cancel()},()=>{});
+  fly(wins[i],tbs[i],false);
+};
+tbs.forEach((b,i)=>b.addEventListener('click',()=>choose(i)));
 document.getElementById('prev').addEventListener('click',()=>choose(cur-1));
 document.getElementById('next').addEventListener('click',()=>choose(cur+1));
-deck.parentElement.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();choose(cur-1)}else if(e.key==='ArrowRight'){e.preventDefault();choose(cur+1)}});
+gal.addEventListener('keydown',e=>{
+  const k={ArrowLeft:-1,ArrowRight:1}[e.key],inBar=e.target.closest('#taskbar');
+  if(k){e.preventDefault();choose(cur+k);if(inBar)tbs[cur].focus()}
+  else if(inBar&&(e.key==='Home'||e.key==='End')){e.preventDefault();choose(e.key==='Home'?0:wins.length-1);tbs[cur].focus()}
+});
 let sx=0,sy=0,down=false;
 deck.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')return;sx=e.clientX;sy=e.clientY;down=true});
 deck.addEventListener('pointerup',e=>{if(!down)return;down=false;const dx=e.clientX-sx,dy=e.clientY-sy;if(Math.abs(dx)>50&&Math.abs(dx)>1.5*Math.abs(dy))choose(cur+(dx<0?1:-1))});
 deck.addEventListener('pointercancel',()=>{down=false});
-place();
 
 /* Form: in the real site this posts to the chosen form service. In the preview it only validates. */
 const ENDPOINT='';
