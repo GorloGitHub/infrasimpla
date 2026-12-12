@@ -114,30 +114,34 @@ nav a:hover{color:var(--blue)}
 .chip-ai{font-size:12.5px;font-weight:700;color:#fff;background:#1f5bd1;border-radius:3px;padding:3px 9px}
 @media(max-width:860px){.ai .wrap{grid-template-columns:minmax(0,1fr)}}
 
-/* case studies: carousel */
-.sheet{margin-top:32px}
-.sheet>.body{padding:18px}
-.stage{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;grid-template-areas:"p t n" ". d .";gap:12px;align-items:center}
+/* case studies: tabbed window, arrows outside */
+.gallery{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;grid-template-areas:"p w n";gap:16px;align-items:center;margin-top:32px}
+.gallery .sheet{grid-area:w}
 .arrow{width:44px;height:44px;display:grid;place-items:center;padding:0;color:#fff;background:#1f5bd1;border:1px solid #1a4fb8;border-radius:6px;cursor:pointer}
 .arrow:hover{background:#1a4fb8}
+.arrow:active{transform:translateY(1px)}
+.arrow:focus-visible,.tabs button:focus-visible{outline:3px solid #f0a33a;outline-offset:2px}
 #prev{grid-area:p}
 #next{grid-area:n}
-.track{grid-area:t;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;border:1px solid var(--line);border-radius:4px;background:var(--card)}
-.track::-webkit-scrollbar{display:none}
-.track:focus-visible,.arrow:focus-visible,.dots button:focus-visible{outline:3px solid #f0a33a;outline-offset:2px}
-.slide{flex:0 0 100%;scroll-snap-align:start;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,2.2fr);gap:28px;padding:24px;align-content:start}
-.slide h3{margin-bottom:4px}
-.slide .tag{font-size:14px;color:var(--mute)}
-.slide dl{margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
-.slide dt{font-weight:600;font-size:14.5px;color:var(--deep);margin-bottom:2px}
-.slide dd{margin:0;font-size:15.5px}
-.dots{grid-area:d;display:flex;justify-content:center}
-.dots button{width:44px;height:44px;display:grid;place-items:center;padding:0;background:none;border:0;cursor:pointer}
-.dots button::before{content:"";width:10px;height:10px;border-radius:50%;border:2px solid var(--blue)}
-.dots button[aria-current=true]::before{background:var(--blue)}
-@media(max-width:1000px){.slide{grid-template-columns:minmax(0,1fr);gap:20px}}
-@media(max-width:760px){.slide dl{grid-template-columns:minmax(0,1fr);gap:14px}}
-@media(max-width:700px){.sheet>.body{padding:12px}.stage{grid-template-areas:"t t t" "p d n"}.slide{padding:18px 16px}}
+.pager{grid-area:c;display:none;text-align:center;font-size:14.5px;color:var(--mute)}
+.sheet>.body{padding:16px 16px 18px}
+.bar span{min-width:0}
+.tabs{display:flex;gap:2px;margin:0 0 -1px 8px;position:relative;z-index:1}
+.tabs button{flex:0 1 auto;min-height:40px;margin-top:4px;padding:0 20px;font-family:inherit;font-size:15px;font-weight:600;line-height:1.2;color:var(--mute);background:var(--alt);border:1px solid var(--line);border-bottom:0;border-radius:4px 4px 0 0;cursor:pointer}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-selected=true]{margin-top:0;min-height:44px;color:var(--ink);background:var(--card);border-top:3px solid var(--acc)}
+.panels{display:grid;touch-action:pan-y;border:1px solid var(--line);border-radius:4px;background:var(--card)}
+.panel{grid-area:1/1;visibility:hidden;opacity:0;transition:opacity .18s,visibility 0s linear .18s;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,2.2fr);gap:28px;padding:24px;align-content:start}
+.panel.on{visibility:visible;opacity:1;transition:opacity .18s}
+@media(prefers-reduced-motion:reduce){.panel,.panel.on{transition:none}}
+.panel h3{margin-bottom:4px}
+.panel .tag{font-size:14px;color:var(--mute)}
+.panel dl{margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.panel dt{font-weight:600;font-size:14.5px;color:var(--deep);margin-bottom:2px}
+.panel dd{margin:0;font-size:15.5px}
+@media(max-width:1000px){.panel{grid-template-columns:minmax(0,1fr);gap:20px}}
+@media(max-width:760px){.panel dl{grid-template-columns:minmax(0,1fr);gap:14px}}
+@media(max-width:700px){.gallery{grid-template-areas:"w w w" "p c n";gap:12px}.pager{display:block}.sheet>.body{padding:12px}.tabs{margin-left:0}.tabs button{flex:1 1 0;padding:0 4px;font-size:13.5px}.panel{padding:18px 16px}}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
 .chips span{font-size:13px;border:1px solid var(--line);border-radius:4px;padding:3px 8px;background:light-dark(#f4f6fb,#212b3e)}
 
@@ -254,16 +258,17 @@ footer a{color:#c9d2e3}
   <div class="wrap">
     <h2>Studii de caz</h2>
     <p class="lead">Trei proiecte reale, care funcționează în fiecare zi.</p>
-    <div class="win sheet">
-      <div class="bar"><span>Studii de caz</span><i></i><i></i></div>
-      <div class="body">
-        <div class="stage" role="region" aria-roledescription="carusel" aria-label="Studii de caz">
-          <button type="button" class="arrow" id="prev" aria-label="Studiul anterior"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-          <div class="track" id="track" tabindex="0"></div>
-          <button type="button" class="arrow" id="next" aria-label="Studiul următor"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-          <div class="dots" id="dots"></div>
+    <div class="gallery" role="region" aria-label="Studii de caz">
+      <button type="button" class="arrow" id="prev" aria-label="Studiul anterior"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="win sheet">
+        <div class="bar"><span id="barT">Studii de caz</span><i></i><i></i></div>
+        <div class="body">
+          <div class="tabs" role="tablist" aria-label="Studii de caz" id="tabs"></div>
+          <div class="panels" id="panels"></div>
         </div>
       </div>
+      <button type="button" class="arrow" id="next" aria-label="Studiul următor"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="pager" id="pager" aria-live="polite"></div>
     </div>
   </div>
 </section>
@@ -372,20 +377,30 @@ const cases=[
   ['Site web','Domeniu','Email de firmă','Comenzi pe email']]
 ];
 const names=['Consultanță','Ofertare cu AI','Magazin online'];
-const track=document.getElementById('track'),dotsEl=document.getElementById('dots');
-track.innerHTML=cases.map(([t,s,d,c],i)=>`<article class="slide" role="group" aria-roledescription="diapozitiv" aria-label="${i+1} din ${cases.length}"><div><h3>${t}</h3><div class="tag">${s}</div><div class="chips">${c.map(x=>`<span>${x}</span>`).join('')}</div></div><dl>${d.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl></article>`).join('');
-dotsEl.innerHTML=cases.map((c,i)=>`<button type="button" aria-label="${names[i]}"></button>`).join('');
-const slides=[...track.children],dots=[...dotsEl.children],calm=matchMedia('(prefers-reduced-motion: reduce)');
-let cur=0,lock=0;
-const showSlide=i=>{cur=i;slides.forEach((s,j)=>{s.inert=j!==i;s.setAttribute('aria-hidden',String(j!==i))});dots.forEach((d,j)=>d.setAttribute('aria-current',String(j==i)))};
-const go=i=>{i=(i+slides.length)%slides.length;lock=Date.now()+700;track.scrollTo({left:i*track.clientWidth,behavior:calm.matches?'auto':'smooth'});showSlide(i)};
-track.addEventListener('scroll',()=>{if(Date.now()<lock)return;const i=Math.round(track.scrollLeft/track.clientWidth);if(i!==cur&&i>=0&&i<slides.length)showSlide(i)},{passive:true});
+const tabsEl=document.getElementById('tabs'),panEl=document.getElementById('panels'),barT=document.getElementById('barT'),pager=document.getElementById('pager');
+tabsEl.innerHTML=cases.map((c,i)=>`<button type="button" role="tab" id="t${i}" aria-controls="p${i}" aria-selected="false" tabindex="-1">${names[i]}</button>`).join('');
+panEl.innerHTML=cases.map(([t,s,d,c],i)=>`<div class="panel" role="tabpanel" id="p${i}" aria-labelledby="t${i}"><div><h3>${t}</h3><div class="tag">${s}</div><div class="chips">${c.map(x=>`<span>${x}</span>`).join('')}</div></div><dl>${d.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl></div>`).join('');
+const bt=[...tabsEl.children],pn=[...panEl.children];
+let cur=0;
+const choose=(i,focus)=>{cur=i;bt.forEach((b,j)=>{b.setAttribute('aria-selected',String(j==i));b.tabIndex=j==i?0:-1});pn.forEach((p,j)=>{p.classList.toggle('on',j==i);p.inert=j!=i});barT.textContent='Studii de caz — '+cases[i][0];pager.textContent=(i+1)+' din '+cases.length;if(focus)bt[i].focus()};
+const go=(i,focus)=>choose((i+bt.length)%bt.length,focus);
+bt.forEach((b,i)=>{
+  b.addEventListener('click',()=>choose(i));
+  b.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')choose(i)});
+  b.addEventListener('keydown',e=>{
+    if(e.key==='ArrowRight'){e.preventDefault();go(i+1,true)}
+    else if(e.key==='ArrowLeft'){e.preventDefault();go(i-1,true)}
+    else if(e.key==='Home'){e.preventDefault();choose(0,true)}
+    else if(e.key==='End'){e.preventDefault();choose(bt.length-1,true)}
+  });
+});
 document.getElementById('prev').addEventListener('click',()=>go(cur-1));
 document.getElementById('next').addEventListener('click',()=>go(cur+1));
-dots.forEach((d,i)=>d.addEventListener('click',()=>go(i)));
-track.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();go(cur-1)}else if(e.key==='ArrowRight'){e.preventDefault();go(cur+1)}});
-const roTrack=new ResizeObserver(()=>track.scrollTo({left:cur*track.clientWidth,behavior:'auto'}));roTrack.observe(track);
-showSlide(0);
+let sx=0,sy=0,down=false;
+panEl.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')return;sx=e.clientX;sy=e.clientY;down=true});
+panEl.addEventListener('pointerup',e=>{if(!down)return;down=false;const dx=e.clientX-sx,dy=e.clientY-sy;if(Math.abs(dx)>50&&Math.abs(dx)>1.5*Math.abs(dy))go(cur+(dx<0?1:-1))});
+panEl.addEventListener('pointercancel',()=>{down=false});
+choose(0);
 
 /* Form: in the real site this posts to the chosen form service. In the preview it only validates. */
 const ENDPOINT='';
