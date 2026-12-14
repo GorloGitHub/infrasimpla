@@ -241,7 +241,7 @@ footer a{color:#c9d2e3}
       </div>
       <ul>
         <li><b>Nu depindeți de un singur furnizor</b><span>Fișierele stau la voi, așa că un furnizor nu vă poate scumpi serviciul, schimba regulile sau închide contul peste noapte.</span></li>
-        <li><b>Lucrați mai departe când cade internetul sau cloud-ul</b><span>Contractele și ofertele rămân deschise pentru cei din birou, de pe serverul local. La o pană scurtă de curent, un UPS (baterie de rezervă) ține serverul pornit.</span></li>
+        <li><b>Lucrați mai departe când cade internetul sau cloud-ul</b><span>Contractele și ofertele rămân deschise pentru cei din birou, de pe serverul local.</span></li>
         <li><b>O copie în afara biroului</b><span>Backup-ul stă în altă parte, așa că un incendiu, un furt sau un server stricat nu vă șterge munca.</span></li>
       </ul>
     </div>
@@ -375,7 +375,7 @@ const own=[
  ['backup','Copia din afara biroului','Păstrată în altă parte, pentru orice caz','La zi']
 ];
 document.getElementById('own').innerHTML=own.map(([i,t,d,o,x])=>`<div class="row">${ic[i]}<div><b>${t}</b><small>${d}</small></div><span class="ok${x?' down':''}">${o}</span></div>`).join('')+
- '<div class="statusfoot"><span>Pană scurtă de curent? Un UPS ține serverul pornit.</span></div>';
+ '<div class="statusfoot"><span>Colegii din birou lucrează mai departe.</span></div>';
 
 const svc=[
  ['backup','Backup care chiar merge','Copii automate ale datelor, la birou și în afara lui. Le verificăm lunar, ca să știm sigur că se pot recupera.'],
