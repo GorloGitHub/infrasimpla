@@ -391,7 +391,7 @@ const status=[
  ['upd','Update-uri','Calculatoare și server la zi','La zi']
 ];
 document.getElementById('status').innerHTML=status.map(([i,t,s,o])=>`<div class="row">${ic[i]}<div><b>${t}</b><small>${s}</small></div><span class="ok">${o}</span></div>`).join('')+
- '<div class="statusfoot"><span>Monitorizat permanent</span><span>Raport lunar pe email</span></div>';
+ '<div class="statusfoot"><span>Îl ținem noi sub ochi</span><span>Raport periodic pe email</span></div>';
 
 const own=[
  ['cloudoff','Internet și cloud','Serviciile online nu răspund','Căzut',1],
@@ -410,7 +410,7 @@ const tools=[
 document.getElementById('tools').innerHTML=tools.map(([i,t,d])=>`<div class="tool">${ic[i]}<div><b>${t}</b><small>${d}</small></div></div>`).join('');
 
 const svc=[
- ['backup','Backup care chiar merge','Copii automate ale datelor, la birou și în afara lui. Le verificăm lunar, ca să știm sigur că se pot recupera.'],
+ ['backup','Backup care chiar merge','Copii automate ale datelor, la birou și în afara lui. Le verificăm periodic, ca să știm sigur că se pot recupera.'],
  ['server','Fișiere la comun','Un singur loc pentru documentele firmei, pe server sau în cloud, cu drepturi clare: fiecare vede ce trebuie.'],
  ['lock','Acces sigur de acasă','Lucrați de acasă sau de pe teren ca și cum ați fi la birou, printr-o conexiune criptată.'],
  ['gear','Automatizări cu AI','Ce faceți azi de mână în Excel sau pe hârtie devine un flux automat, cu AI acolo unde ajută: oferte, fișe, rapoarte, facturi prin SmartBill.']
@@ -427,7 +427,7 @@ document.getElementById('flow').innerHTML=flow.map(([t,d,a])=>`<div class="st"><
 
 const steps=[
  ['Pasul 1 · preț fix','Pachetul de pornire',['Audit scurt: ce aveți și ce lipsește','Backup automat','Server de fișiere sau cloud','Acces securizat de acasă','Documentație: totul scris, pe înțeles']],
- ['Pasul 2 · lunar','Abonamentul de liniște',['Monitorizare: aflăm noi primii dacă ceva nu merge','Update-uri făcute la timp','Backup verificat lunar','Ore de suport incluse']],
+ ['Pasul 2 · lunar','Abonamentul de liniște',['Monitorizare: aflăm noi primii dacă ceva nu merge','Update-uri făcute la timp','Backup verificat periodic','Ore de suport incluse']],
  ['Pasul 3 · la cerere, preț fix','Automatizări cu AI',['Excel sau hârtie, transformate în flux automat','Oferte, fișe și documente pregătite cu AI','Integrare cu SmartBill','Dumneavoastră doar verificați']]
 ];
 document.getElementById('steps').innerHTML=steps.map(([k,t,l])=>`<div class="step"><span class="k">${k}</span><h3>${t}</h3><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
@@ -484,7 +484,7 @@ f.addEventListener('submit',async e=>{
   e.preventDefault();
   const v=id=>document.getElementById(id).value.trim();
   if(!v('nume')||!v('mesaj')||!/^\S+@\S+\.\S+$/.test(v('email'))){show('Completați numele, un email valid și câteva cuvinte despre ce vă încurcă.',true);return}
-  if(!ENDPOINT){show('Previzualizare: formularul încă nu e legat de email. Pe site-ul final, cererea va ajunge direct la noi.',false);return}
+  if(!ENDPOINT){show('Formularul nu e activ încă. Vă rugăm să ne sunați la 0775 237 838 sau să ne scrieți pe WhatsApp.',true);return}
   const b=document.getElementById('send');b.disabled=true;
   try{
     const r=await fetch(ENDPOINT,{method:'POST',headers:{Accept:'application/json'},body:new FormData(f)});
