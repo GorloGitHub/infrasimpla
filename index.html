@@ -483,8 +483,8 @@ deck.addEventListener('pointerup',e=>{if(!down)return;down=false;const dx=e.clie
 deck.addEventListener('pointercancel',()=>{down=false});
 place();
 
-/* Form: in the real site this posts to the chosen form service. In the preview it only validates. */
-const ENDPOINT='';
+/* Formular: cererea merge la Worker-ul de pe formular.infrasimpla.ro, care o trimite pe email prin Resend. Cât ENDPOINT e gol, formularul doar validează. */
+const ENDPOINT='https://formular.infrasimpla.ro/';
 const f=document.getElementById('f'),m=document.getElementById('msg');
 const show=(t,err)=>{m.textContent=t;m.className='msg'+(err?' err':'');m.style.display='block'};
 f.addEventListener('submit',async e=>{
